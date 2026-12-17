@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Linux Health &amp; Backup Automation | Toolkit</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #3fb950;
+      --accent-hover: #2ea043;
+      --blue: #58a6ff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 0 1.25rem;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    header {
+      padding: 4.5rem 0 3rem;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(63, 185, 80, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(63, 185, 80, 0.4);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      margin-bottom: 1.25rem;
+    }
+
+    h1 {
+      font-size: clamp(1.9rem, 4vw, 2.75rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 620px;
+      margin: 0 auto 2rem;
+    }
+
+    .actions {
+      display: flex;
+      gap: 0.75rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.65rem 1.35rem;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0d1117;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      color: #ffffff;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--muted);
+    }
+
+    section {
+      padding: 3rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      margin-bottom: 1.25rem;
+      color: var(--text);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem;
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.5rem;
+      color: var(--blue);
+    }
+
+    .card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .terminal {
+      background: #010409;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .terminal-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0.55rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .dot-red { background: #ff5f56; }
+    .dot-yellow { background: #ffbd2e; }
+    .dot-green { background: #27c93f; }
+
+    .terminal-header span {
+      margin-left: 0.5rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    pre {
+      padding: 1.25rem;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88rem;
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    .comment { color: var(--muted); }
+    .cmd { color: var(--accent); }
+
+    footer {
+      padding: 2rem 0 3rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    footer a {
+      color: var(--blue);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">Bash &bull; Linux &bull; DevOps Automation</div>
+      <h1>Linux Health &amp; Backup Automation</h1>
+      <p class="subtitle">
+        A lightweight, zero-bloat shell scripting toolkit to monitor server health metrics
+        and automate timestamped directory backups with retention cleanup.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://github.com/mohdkhan-07/linux-health-backup-automation" target="_blank" rel="noopener noreferrer">
+          View on GitHub
+        </a>
+        <a class="btn btn-secondary" href="#quickstart">
+          Quick Start
+        </a>
+      </div>
+    </header>
+
+    <section>
+      <h2>Key Features</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>health_check.sh</h3>
+          <p>Automated Linux server health checks to quickly inspect system vitals and spot issues before they cause downtime.</p>
+        </div>
+        <div class="card">
+          <h3>backup.sh</h3>
+          <p>Creates timestamped backups of target directories so your critical files and configs are always safely archived.</p>
+        </div>
+        <div class="card">
+          <h3>Retention Cleanup</h3>
+          <p>Automatically removes older backup archives based on retention rules to prevent unnecessary disk space usage.</p>
+        </div>
+        <div class="card">
+          <h3>Cron-Ready &amp; Lightweight</h3>
+          <p>Built with pure Bash—no heavy dependencies or external agents required. Plugs straight into standard Linux cron jobs.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="quickstart">
+      <h2>Quick Start</h2>
+      <div class="terminal">
+        <div class="terminal-header">
+          <div class="dot dot-red"></div>
+          <div class="dot dot-yellow"></div>
+          <div class="dot dot-green"></div>
+          <span>bash</span>
+        </div>
+        <pre><span class="comment"># 1. Clone the repository</span>
+<span class="cmd">git clone</span> https://github.com/mohdkhan-07/linux-health-backup-automation.git
+<span class="cmd">cd</span> linux-health-backup-automation
+
+<span class="comment"># 2. Make scripts executable</span>
+<span class="cmd">chmod +x</span> health_check.sh backup.sh
+
+<span class="comment"># 3. Run health check or backup</span>
+<span class="cmd">./health_check.sh</span>
+<span class="cmd">./backup.sh</span></pre>
+      </div>
+    </section>
+
+    <footer>
+      <p>
+        Built by <a href="https://github.com/mohdkhan-07" target="_blank" rel="noopener noreferrer">mohdkhan-07</a>
+        &bull; Open-source on GitHub
+      </p>
+    </footer>
+  </div>
+</body>
+</html>
